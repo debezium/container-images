@@ -50,7 +50,8 @@ LABEL maintainer="Debezium Community"
 ENV SERVER_HOME=/debezium
 
 USER root
-RUN microdnf clean all
+RUN microdnf -y update && \
+    microdnf clean all
 
 USER 185
 
