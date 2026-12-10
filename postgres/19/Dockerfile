@@ -1,7 +1,7 @@
-FROM mirror.gcr.io/library/postgres:19beta4-bookworm AS build
+FROM mirror.gcr.io/library/postgres:19-bookworm AS build
 
 ARG USE_POSTGIS=true
-ENV PLUGIN_VERSION=v3.3.1.Final
+ENV PLUGIN_VERSION=v3.8.0.Beta1
 ENV PROTOC_VERSION=1.5
 
 # Install the packages which will be required to get everything to compile
@@ -23,16 +23,14 @@ RUN add-apt-repository "deb http://ftp.debian.org/debian testing main contrib" \
     && rm -rf /var/lib/apt/lists/*
 
 # Compile the plugin from sources and install it
-RUN git clone https://github.com/debezium/postgres-decoderbufs \
+RUN git clone https://github.com/debezium/postgres-decoderbufs -b $PLUGIN_VERSION --single-branch \
     && cd /postgres-decoderbufs \
-    && git fetch origin pull/35/head:pr-35 \
-    && git checkout pr-35 \
     && make && make install \
     && cd / \
     && rm -rf postgres-decoderbufs
 
 
-FROM mirror.gcr.io/library/postgres:19beta4-bookworm
+FROM mirror.gcr.io/library/postgres:19-bookworm
 
 LABEL maintainer="Debezium Community"
 
