@@ -28,6 +28,15 @@ build_docker_image () {
 
     IMAGE_PATH="${IMAGE_PATH}/${IMAGE_TAG}"
 
+    if ! [ -d "$IMAGE_PATH" ]; then
+        echo ""
+        echo "****************************************************************"
+        echo "** Directory ${IMAGE_PATH} does not exist, skipping"
+        echo "****************************************************************"
+        echo ""
+        return
+    fi
+
     echo ""
     echo "****************************************************************"
     echo "** Validating  ${DEBEZIUM_DOCKER_REGISTRY_PRIMARY_NAME}/${IMAGE_NAME}"
