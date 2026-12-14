@@ -84,11 +84,11 @@ LABEL maintainer="Debezium Community"
 # Set the version, home directory
 #
 ENV LANGUAGE='en_US:en'
-ENV DEBEZIUM_VERSION=3.8.0.Beta1 \
+ENV DEBEZIUM_VERSION=3.8.0.CR1 \
     OPERATOR_HOME=/operator \
     MAVEN_REPO_CENTRAL="https://repo1.maven.org/maven2"
 ENV OPERATOR_URL_PATH=io/debezium/debezium-operator-dist/$DEBEZIUM_VERSION/debezium-operator-dist-$DEBEZIUM_VERSION.tar.gz \
-    OPERATOR_MD5=503b1f4c9e14bae41364ed9d2df49abe
+    OPERATOR_MD5=f1a847c8c5f8d7409c0c51a5f3fc27be
 
 USER root
 #
