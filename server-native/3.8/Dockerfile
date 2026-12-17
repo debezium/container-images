@@ -2,11 +2,11 @@ FROM registry.access.redhat.com/ubi9/ubi-minimal:9.6 AS builder
 
 LABEL maintainer="Debezium Community"
 
-ENV DEBEZIUM_VERSION=3.8.0.CR1 \
+ENV DEBEZIUM_VERSION=3.8.0.Final \
     SERVER_HOME=/debezium \
     MAVEN_REPO_CENTRAL="https://repo1.maven.org/maven2"
 ENV SERVER_URL_PATH=io/debezium/debezium-server-native-dist/$DEBEZIUM_VERSION/debezium-server-native-dist-$DEBEZIUM_VERSION.tar.gz \
-    SERVER_MD5=b416ff92e23dacb2754f52989636048b
+    SERVER_MD5=b912de4abb6cd12583369f1646384dc9
 
 USER root
 

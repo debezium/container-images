@@ -2,7 +2,7 @@ FROM registry.access.redhat.com/ubi9/ubi-minimal:9.6 AS builder
 
 LABEL maintainer="Debezium Community"
 
-ARG DEBEZIUM_VERSION=3.8.0-SNAPSHOT
+ARG DEBEZIUM_VERSION=3.9.0-SNAPSHOT
 
 ENV SERVER_HOME=/debezium \
     MAVEN_OSS_SNAPSHOT=https://central.sonatype.com/repository/maven-snapshots
