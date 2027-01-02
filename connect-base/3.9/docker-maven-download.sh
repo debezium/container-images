@@ -8,6 +8,9 @@
 # - maven_confluent_dep(GROUP, PACKAGE, VERSION, MD5_CHECKSUM) # Downloads jar files for Confluent deps
 # - maven_debezium_plugin(CONNECTOR, VERSION, MD5_CHECKSUM) # Downloads debezium tar plugin
 #
+# maven_central_dep, maven_confluent_dep and maven_camel_kafka accept an optional
+# last argument: the destination directory (default: $KAFKA_HOME/libs)
+#
 # Author: Renato Mefi <https://github.com/renatomefi>
 #
 set -e
@@ -18,7 +21,6 @@ MAVEN_REPO_CENTRAL=${MAVEN_REPO_CENTRAL:-"https://repo1.maven.org/maven2"}
 MAVEN_REPOS_ADDITIONAL=${MAVEN_REPOS_ADDITIONAL:-""}
 MAVEN_REPO_CONFLUENT=${MAVEN_REPO_CONFLUENT:-"https://packages.confluent.io/maven"}
 KAFKA_CONNECT_PLUGINS_DIR=${KAFKA_CONNECT_PLUGINS_DIR}
-MAVEN_DEP_DESTINATION=${MAVEN_DEP_DESTINATION}
 EXTERNAL_LIBS_DIR=${EXTERNAL_LIBS_DIR}
 
 maven_dep() {
@@ -40,12 +42,12 @@ maven_dep() {
 
 maven_central_dep() {
     maven_dep $MAVEN_REPO_CENTRAL $1 $2 $3 "$2-$3.jar" $4
-    mv "$DOWNLOAD_FILE" $MAVEN_DEP_DESTINATION
+    mv "$DOWNLOAD_FILE" "${5:-$KAFKA_HOME/libs}"
 }
 
 maven_confluent_dep() {
     maven_dep $MAVEN_REPO_CONFLUENT "io/confluent" $1 $2 "$1-$2.jar" $3
-    mv "$DOWNLOAD_FILE" $MAVEN_DEP_DESTINATION
+    mv "$DOWNLOAD_FILE" "${4:-$KAFKA_HOME/libs}"
 }
 
 maven_debezium_plugin() {
@@ -65,7 +67,7 @@ maven_debezium_store() {
 
 maven_camel_kafka() {
     maven_dep $MAVEN_REPO_CENTRAL "org/apache/camel/kafkaconnector" "camel-$1-kafka-connector" $2 "camel-$1-kafka-connector-$2-package.tar.gz" $3
-    tar -xzf "$DOWNLOAD_FILE" -C "$MAVEN_DEP_DESTINATION" && rm "$DOWNLOAD_FILE"
+    tar -xzf "$DOWNLOAD_FILE" -C "${4:-$KAFKA_HOME/libs}" && rm "$DOWNLOAD_FILE"
 }
 
 maven_debezium_additional_plugin() {
