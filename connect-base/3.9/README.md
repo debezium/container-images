@@ -167,6 +167,8 @@ Environment variables that start with `CONNECT_` will be used to update the Kafk
 
 For example, the environment variable `CONNECT_HEARTBEAT_INTERVAL_MS` is converted to the `heartbeat.interval.ms` property. The container will then update the Kafka Connect worker configuration file to include the property's name and value.
 
+This also applies to the properties that have their own variables above: for example, `CONNECT_GROUP_ID` or `CONNECT_OFFSET_FLUSH_INTERVAL_MS` is used when `GROUP_ID` or `OFFSET_FLUSH_INTERVAL_MS` is not set. When both forms are set, the variable without the prefix takes precedence. `SHUTDOWN_TIMEOUT` corresponds to `CONNECT_TASK_SHUTDOWN_GRACEFUL_TIMEOUT_MS`, and `ADVERTISED_PORT` and `ADVERTISED_HOST_NAME` to `CONNECT_REST_ADVERTISED_PORT` and `CONNECT_REST_ADVERTISED_HOST_NAME`.
+
 The value of the environment variable may not contain a '\@' character.
 
 
